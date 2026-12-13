@@ -1,0 +1,9 @@
+# A higher lower bound for the minus sign
+
+Apply the adjustments previously used on the plus side to the [minus comparison](Rowland-27.md). Its statistic is $1-J$ for $J$ the sum of mark signs. Use the baseline $5.280 C$ on $[32768,65536]$, whose previous minimum was 5.280142178. The cumulative contributions below are differences of two bounds in that proof, propagated by ordinary inheritance.
+
+For constrained length $t\le666$ and proper mark $q$, let $x$ count the profiles and $y$ sum their $J$. In case three of the comparison the exact contribution before the increments is $x-y-(-1)^q x$. Use the exact alternating increments as in cases one and two, since the mark locations are known. With $a,j,r$ in dualpre.py one has $\sum_q(x-y)=r-j+a$, the extra $a$ accounting for the subtracted one per profile. Take both the lower estimate at the variable cutoff and the upper subtraction at 2000 from these data.
+
+For lengths 667 to 2000 with $m\le36$ use the [rank estimate](Rowland-22.md). Let $j$ be the proper signed sum. There are $(m+j)/2$ smaller coefficients $1-J-1$ and the other coefficients are $1-J+1$. Put the smaller ones last by rearrangement against increasing mark locations. At rank $i$ starting at zero advance positive coefficients by $i$ and negative coefficients by $\lfloor it/m\rfloor$. Subtract the earlier light strip bound and keep its increment allowance. The changes here only apply above 2000. The calculation uses depths zero through four.
+
+The [computation](Rowland-minus-rank.zip) gives at least $5.559C$ on the last half through 65536. Use the resulting pointwise values as the input of the same high minus comparison. The first doubling yields 5.255173416, so use 5.255 on $65536\le X<131072$. Independent static review confirmed the signs and ranges. This inherits the previous numerical assumptions.

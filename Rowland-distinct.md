@@ -1,0 +1,13 @@
+# Distinct positions at a constrained endpoint
+
+For a constrained ending of length $t>2000$ let $v$ be the final multiplicity and $p$ its gap. Use $q=v$ if the run began ordinarily and $q=v+1$ otherwise. Thus $q\ge2$ and $t<(q+1)p$. For $q\le10$ the first $q$ marks from the top have relative positions bounded by $1-i/(q+1)$ for $0\le i<q$. The last of these has relative position at most $2/(q+1)$. The remaining marks obey the ordinary chord ending at this last position. Thus an increasing summand on the remaining marks can be bounded by uniform mass $M$ on $[0,2/(q+1)]$, where $M$ is the total mark count. For larger $q$ take one whole mark and a uniform chord on $[0,1]$.
+
+For a single weight $x$ and a tuple $w$ of frequencies assigned to distinct marks, take an upper bound on the number of assignments satisfying
+$$
+ t(2x-\sum_i w_i b_i/t)\le n+13.
+$$
+Drop the progression constraint. In the retained upper positions choices are injective. For the other slots remove distinctness and use independent upper rectangles for the chord. With $j$ such slots the only remaining quantity is the cumulative sum of $M^j$ for the given class $q$. This is a grid column in leaders.cpp. The column labels are determined in the creation of a constrained terminal, before transferring it to a new history. The grouped columns summed to the earlier moments to relative tolerance below $10^{-9}$, and the 50 shared columns agreed exactly. Width 2048 cells use the right numerator and left denominator. All low lengths through 2000 are accounted for by the full constrained moment.
+
+This is a pilot for one component of the single-weight estimates. For $x=9$, $(6,2)$ the direct constrained cost before counting later ordinary steps fell from .25849 to .15123. At $x=10$, $(8,1)$ it fell from .11464 to .06782. In contrast at 16 with four marks the bound was over ten times the previous .37750. This scheme loses too much when long progressions dominate the high moments. It cannot replace the earlier treatment for all weights. At odd weight 11 both adverse degrees still need to be counted. The trial uses the earlier files from the boundary calculation.
+
+For large multiplicities the code uses $q=1+v_{\max}$ for the entire bucket. Whenever this is at most ten, the bucket is a singleton. This uses the run start as one more leading position even after an ordinary start. Its bound is valid since $t<(v+2)p$ also holds in that case. At a pure run the added mark is zero. Wider buckets fall back to the full chord. For the shorter interval starting at 917504 the six improved costs sum to .734873 or less, counting weight 11 twice. An independent review checked the assigned buckets, the cell endpoints and the counting rule.
